@@ -24,7 +24,7 @@ import { ImageWithFallback } from './figma/ImageWithFallback';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
-import upiQrCode from 'figma:asset/01ff0fd46f3ac9f88d13c197e34ee7a0328fca80.png';
+import upiQrCode from '../assets/01ff0fd46f3ac9f88d13c197e34ee7a0328fca80.png';
 import { v4 as uuidv4 } from 'uuid';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -513,9 +513,9 @@ export function DashboardView({
         {/* ── Main Tabs ─────────────────────────────────────────────────────── */}
         <Tabs defaultValue="overview" className="w-full space-y-6">
           <TabsList className="flex w-full overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden bg-white border border-stone-100 rounded-2xl p-1 shadow-sm h-auto gap-1">
-            {(['overview','orders','pos','products','history','archive','config'] as const).map(tab => (
+            {(['overview','orders','pos','products','history','archive'] as const).map(tab => (
               <TabsTrigger key={tab} value={tab} className="rounded-xl flex-1 whitespace-nowrap py-2 capitalize data-[state=active]:bg-orange-600 data-[state=active]:text-white data-[state=active]:shadow-md transition-all">
-                {tab === 'pos' ? 'Point of Sale' : tab === 'overview' ? 'Overview' : tab === 'config' ? 'Config' : tab.charAt(0).toUpperCase() + tab.slice(1)}
+                {tab === 'pos' ? 'Point of Sale' : tab === 'overview' ? 'Overview' : tab.charAt(0).toUpperCase() + tab.slice(1)}
               </TabsTrigger>
             ))}
           </TabsList>
@@ -1092,7 +1092,7 @@ export function DashboardView({
                       <div className="grid grid-cols-4 items-center gap-4">
                         <Label htmlFor="available" className="text-right">Available</Label>
                         <div className="col-span-3 flex items-center space-x-2">
-                          <Switch id="available" checked={newProduct.available} onCheckedChange={checked => setNewProduct({ ...newProduct, available: checked })} />
+                          <Switch id="available" checked={newProduct.available} onCheckedChange={(checked: boolean) => setNewProduct({ ...newProduct, available: checked })} />
                           <Label htmlFor="available">{newProduct.available ? 'In Stock' : 'Out of Stock'}</Label>
                         </div>
                       </div>
